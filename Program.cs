@@ -34,8 +34,13 @@ void Ajouter()
             .Title("Nage :")
             .AddChoices("Crawl", "Brasse", "Dos", "Papillon", "4 nages"));
     int distance = AnsiConsole.Ask<int>("Distance (m) :");
-    string texteTemps = AnsiConsole.Ask<string>("Temps (mm:ss) :");
-    TimeSpan temps = TimeSpan.Parse("00:" + texteTemps);
+
+    string texteTemps = AnsiConsole.Ask<string>("Temps (mm:ss ou h:mm:ss) :");
+    if (texteTemps.Split(':').Length == 2)
+    {
+        texteTemps = "00:" + texteTemps;
+    }
+    TimeSpan temps = TimeSpan.Parse(texteTemps);
 
     seances.Add(new Seance { Date = DateTime.Today, Nage = nage, Distance = distance, Temps = temps });
     File.WriteAllText(fichier, JsonSerializer.Serialize(seances));
@@ -52,7 +57,7 @@ void Afficher()
 
     foreach (Seance s in seances)
     {
-        table.AddRow(s.Date.ToString("dd/MM/yyyy"), s.Nage, $"{s.Distance} m", s.Temps.ToString(@"mm\:ss"));
+        table.AddRow(s.Date.ToString("dd/MM/yyyy"), s.Nage, $"{s.Distance} m", FormatTemps(s.Temps));
     }
     AnsiConsole.Write(table);
 }
@@ -74,7 +79,16 @@ void Records()
     table.AddColumn("[gold1]Record[/]");
     foreach (var paire in meilleurs)
     {
-        table.AddRow(paire.Key, paire.Value.ToString(@"mm\:ss"));
+        table.AddRow(paire.Key, FormatTemps(paire.Value));
     }
     AnsiConsole.Write(table);
+}
+
+string FormatTemps(TimeSpan t)
+{
+    if (t.Hours > 0)
+    {
+        return t.ToString(@"h\:mm\:ss");
+    }
+    return t.ToString(@"mm\:ss");
 }
