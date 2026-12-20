@@ -13,7 +13,7 @@ et les tableaux.
 - **Ajouter une séance** : choix de la nage (crawl, brasse, dos, papillon, 4 nages), distance et temps.
 - **Afficher l'historique** de toutes les séances dans un tableau.
 - **Meilleurs temps** : le record pour chaque épreuve (nage + distance).
-- Sauvegarde automatique des séances dans un fichier JSON.
+- Sauvegarde automatique des séances dans `seances.json`, créé au premier ajout.
 
 ## Prérequis
 
@@ -35,7 +35,6 @@ Le temps se saisit au format `mm:ss` (par exemple `01:05`).
 |---|---|
 | `Program.cs` | Menu principal et écrans (ajout, historique, records) |
 | `Seance.cs` | Modèle d'une séance : date, nage, distance, temps |
-| `seances.json` | Données enregistrées |
 | `Suivi-entrainement-natation.csproj` | Configuration du projet et dépendances |
 
 ## Technologies
